@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Microsoft YaHei&#x27;, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="329" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="500.0" y="40" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">一篇论文是怎样被读懂和讲清楚的</text>
+<rect x="35" y="68" width="205" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="137.5" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">核读原文</text>
+<text x="137.5" y="114" text-anchor="middle" font-size="12.5" fill="#57606a">PDF、附录、官方代码</text>
+<line x1="243" y1="99.0" x2="277" y2="99.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="280" y="68" width="205" height="62" rx="8" fill="#fff1e5" stroke="#fb8f44" stroke-width="1.5"/>
+<text x="382.5" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#762c00">七部分讲解</text>
+<text x="382.5" y="114" text-anchor="middle" font-size="12.5" fill="#57606a">深浅由 A–D 档位决定</text>
+<line x1="488" y1="99.0" x2="522" y2="99.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="525" y="68" width="205" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="627.5" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">局部追问</text>
+<text x="627.5" y="114" text-anchor="middle" font-size="12.5" fill="#57606a">只答当前困惑</text>
+<line x1="733" y1="99.0" x2="767" y2="99.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="770" y="68" width="205" height="62" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="872.5" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">Obsidian 笔记</text>
+<text x="872.5" y="114" text-anchor="middle" font-size="12.5" fill="#57606a">仅在明确要求时</text>
+<line x1="382.5" y1="133" x2="382.5" y2="168" stroke="#fb8f44" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="35" y="172" width="930" height="98" rx="10" fill="#fffaf5" stroke="#fb8f44" stroke-width="1.2"/>
+<text x="51" y="196" font-size="13.5" font-weight="600" fill="#762c00">首次讲解的七个部分</text>
+<rect x="51.0" y="210" width="119.71428571428571" height="44" rx="7" fill="#ffffff" stroke="#f0c8a8"/>
+<text x="110.85714285714286" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#bc4c00">零</text>
+<text x="110.85714285714286" y="245" text-anchor="middle" font-size="11.5" fill="#1f2328">全文一句话</text>
+<rect x="180.71428571428572" y="210" width="119.71428571428571" height="44" rx="7" fill="#ffffff" stroke="#f0c8a8"/>
+<text x="240.57142857142858" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#bc4c00">一</text>
+<text x="240.57142857142858" y="245" text-anchor="middle" font-size="11.5" fill="#1f2328">摘要翻译</text>
+<rect x="310.42857142857144" y="210" width="119.71428571428571" height="44" rx="7" fill="#ffffff" stroke="#f0c8a8"/>
+<text x="370.2857142857143" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#bc4c00">二</text>
+<text x="370.2857142857143" y="245" text-anchor="middle" font-size="11.5" fill="#1f2328">背景与相关工作</text>
+<rect x="440.14285714285717" y="210" width="119.71428571428571" height="44" rx="7" fill="#ffffff" stroke="#f0c8a8"/>
+<text x="500.0" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#bc4c00">三</text>
+<text x="500.0" y="245" text-anchor="middle" font-size="11.5" fill="#1f2328">Motivation</text>
+<rect x="569.8571428571429" y="210" width="119.71428571428571" height="44" rx="7" fill="#ffffff" stroke="#f0c8a8"/>
+<text x="629.7142857142858" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#bc4c00">四</text>
+<text x="629.7142857142858" y="245" text-anchor="middle" font-size="11.5" fill="#1f2328">Method</text>
+<rect x="699.5714285714287" y="210" width="119.71428571428571" height="44" rx="7" fill="#ffffff" stroke="#f0c8a8"/>
+<text x="759.4285714285716" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#bc4c00">五</text>
+<text x="759.4285714285716" y="245" text-anchor="middle" font-size="11.5" fill="#1f2328">Experiments</text>
+<rect x="829.2857142857143" y="210" width="119.71428571428571" height="44" rx="7" fill="#ffffff" stroke="#f0c8a8"/>
+<text x="889.1428571428572" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#bc4c00">六</text>
+<text x="889.1428571428572" y="245" text-anchor="middle" font-size="11.5" fill="#1f2328">局限与研究启发</text>
+<text x="500.0" y="308" text-anchor="middle" font-size="12.5" fill="#57606a">每条信息都分清来源：原文明确声称 · 文献或代码核查 · 基于证据的推断 · 待验证的假设</text>
+</svg>
