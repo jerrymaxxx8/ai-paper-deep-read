@@ -6,7 +6,7 @@
 
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#install)
 [![Codex skill](https://img.shields.io/badge/Codex-skill-1f2328)](#install)
-[![Output: Simplified Chinese](https://img.shields.io/badge/output-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da)](#what-it-produces)
+[![Output: Simplified Chinese](https://img.shields.io/badge/output-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da)](#at-a-glance)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2da44e)](LICENSE)
 
 **English** · [简体中文](README_zh.md)
