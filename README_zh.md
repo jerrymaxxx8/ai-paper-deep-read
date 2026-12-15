@@ -6,6 +6,7 @@
 
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#安装)
 [![Codex skill](https://img.shields.io/badge/Codex-skill-1f2328)](#安装)
+[![Antigravity skill](https://img.shields.io/badge/Antigravity-skill-4285F4)](#安装)
 [![输出：简体中文](https://img.shields.io/badge/output-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da)](#一览)
 [![许可证：MIT](https://img.shields.io/badge/license-MIT-2da44e)](LICENSE)
 
@@ -17,7 +18,7 @@
 
 ---
 
-`ai-paper-deep-read` 是给 Claude Code、Codex 等编程助手用的 skill。给它一篇论文的标题、链接或 PDF，它会核读原文，按固定的七部分结构、以四种深度之一讲解。它面向的读者是 AI 方向的博士生：已经学过一轮经典论文，现在兼读经典与前沿，目标是建立研究判断、提炼自己的 idea。
+`ai-paper-deep-read` 是给 Claude Code、Codex、Antigravity 等编程助手用的 skill。给它一篇论文的标题、链接或 PDF，它会核读原文，按固定的七部分结构、以四种深度之一讲解。它面向的读者是 AI 方向的博士生：已经学过一轮经典论文，现在兼读经典与前沿，目标是建立研究判断、提炼自己的 idea。
 
 skill 本身（[`SKILL.md`](SKILL.md)）和讲解内容都使用简体中文，保留必要的英文术语。
 
@@ -88,22 +89,26 @@ skill 本身（[`SKILL.md`](SKILL.md)）和讲解内容都使用简体中文，�
 
 ## 安装
 
-skill 就是一个包含 `SKILL.md` 的文件夹。克隆一次，再链接到助手读取 skill 的位置：
+skill 就是一个包含 `SKILL.md` 的文件夹。各客户端读取全局 skill 的位置：
+
+| 客户端 | 全局 skill 文件夹 | 支持快捷方式（软链接） |
+| :-- | :-- | :-- |
+| Claude Code | `~/.claude/skills/` | 支持 |
+| Codex | `~/.agents/skills/` | 支持 |
+| Antigravity（App 和 `agy` 命令行） | `~/.agents/skills/` | **不支持**（用 `agy` 实测） |
+
+> [!IMPORTANT]
+> Antigravity 会跳过软链接形式的 skill 文件夹，所以真实文件夹必须放在 `~/.agents/skills/` 里；Claude Code 那边可以用软链接指过去。
+
+直接克隆到这个位置，再给 Claude Code 建一个软链接：
 
 ```sh
-git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/GitHub-Projects/ai-paper-deep-read
-
-# Claude Code：所有项目可用
-ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read
-
-# Claude Code：只在某个项目中可用
-ln -s ~/GitHub-Projects/ai-paper-deep-read /path/to/project/.claude/skills/ai-paper-deep-read
-
-# Codex：只在某个项目中可用
-ln -s ~/GitHub-Projects/ai-paper-deep-read /path/to/project/.agents/skills/ai-paper-deep-read
+mkdir -p ~/.agents/skills ~/.claude/skills
+git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/.agents/skills/ai-paper-deep-read   # Codex、Antigravity
+ln -s ~/.agents/skills/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read                          # Claude Code
 ```
 
-用链接的好处是 `git pull` 一次，所有用到它的地方都会更新。如果你的助手不读取链接，就改为复制整个文件夹。
+这样所有客户端读的都是同一个文件夹：在那里改完立刻全部生效，`git -C ~/.agents/skills/ai-paper-deep-read pull` 就能更新。文件夹里的 README 和 `docs/` 不影响 skill 的加载。
 
 想按自己的情况调整，修改 `SKILL.md` 第 1 节的读者画像即可。
 

@@ -6,6 +6,7 @@
 
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](#install)
 [![Codex skill](https://img.shields.io/badge/Codex-skill-1f2328)](#install)
+[![Antigravity skill](https://img.shields.io/badge/Antigravity-skill-4285F4)](#install)
 [![Output: Simplified Chinese](https://img.shields.io/badge/output-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da)](#at-a-glance)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2da44e)](LICENSE)
 
@@ -17,7 +18,7 @@
 
 ---
 
-`ai-paper-deep-read` is a skill for coding agents such as Claude Code and Codex. Give it a paper, a link or a PDF, and it reads the original and explains it in a fixed seven-part structure, at one of four depths. It is written for a PhD student in AI who already knows the classics and reads new work to build research judgment and find their own ideas.
+`ai-paper-deep-read` is a skill for coding agents such as Claude Code, Codex and Antigravity. Give it a paper, a link or a PDF, and it reads the original and explains it in a fixed seven-part structure, at one of four depths. It is written for a PhD student in AI who already knows the classics and reads new work to build research judgment and find their own ideas.
 
 The skill itself ([`SKILL.md`](SKILL.md)) and its explanations are in Simplified Chinese, keeping English technical terms.
 
@@ -88,22 +89,26 @@ An explanation, a discussion and a note are different things. The skill writes a
 
 ## Install
 
-The skill is a folder with a `SKILL.md`. Clone it once and link it where your agent looks for skills:
+The skill is a folder with a `SKILL.md`. These are the global folders each client reads:
+
+| Client | Global skills folder | Follows symbolic links |
+| :-- | :-- | :-- |
+| Claude Code | `~/.claude/skills/` | Yes |
+| Codex | `~/.agents/skills/` | Yes |
+| Antigravity (app and `agy` CLI) | `~/.agents/skills/` | **No** (tested with `agy`) |
+
+> [!IMPORTANT]
+> Antigravity skips skill folders that are symbolic links, so the real folder has to live in `~/.agents/skills/`. Claude Code can link to it.
+
+Clone it straight into that folder, then link it for Claude Code:
 
 ```sh
-git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/GitHub-Projects/ai-paper-deep-read
-
-# Claude Code, for every project
-ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read
-
-# Claude Code, for one project
-ln -s ~/GitHub-Projects/ai-paper-deep-read /path/to/project/.claude/skills/ai-paper-deep-read
-
-# Codex, for one project
-ln -s ~/GitHub-Projects/ai-paper-deep-read /path/to/project/.agents/skills/ai-paper-deep-read
+mkdir -p ~/.agents/skills ~/.claude/skills
+git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/.agents/skills/ai-paper-deep-read   # Codex, Antigravity
+ln -s ~/.agents/skills/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read                          # Claude Code
 ```
 
-With links, `git pull` updates every place that uses the skill. If your agent does not follow symbolic links, copy the folder instead.
+Every client now reads the same folder: an edit there takes effect everywhere at once, and `git -C ~/.agents/skills/ai-paper-deep-read pull` updates it. The README and `docs/` inside the folder do not interfere with loading the skill.
 
 To fit it to yourself, edit the reader profile in section 1 of `SKILL.md`.
 
