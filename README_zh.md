@@ -89,26 +89,35 @@ skill 本身（[`SKILL.md`](SKILL.md)）和讲解内容都使用简体中文，�
 
 ## 安装
 
-skill 就是一个包含 `SKILL.md` 的文件夹。各客户端读取全局 skill 的位置：
+skill 就是一个包含 `SKILL.md` 的文件夹，旁边的 README 和 `docs/` 不影响加载。仓库只需克隆一次，各客户端读的都是这同一个文件夹：
 
-| 客户端 | 全局 skill 文件夹 | 支持快捷方式（软链接） |
-| :-- | :-- | :-- |
-| Claude Code | `~/.claude/skills/` | 支持 |
-| Codex | `~/.agents/skills/` | 支持 |
-| Antigravity（App 和 `agy` 命令行） | `~/.agents/skills/` | **不支持**（用 `agy` 实测） |
+| 客户端 | 怎么找到 skill |
+| :-- | :-- |
+| Claude Code | `~/.claude/skills/` 里的软链接（快捷方式） |
+| Codex | `~/.agents/skills/` 里的软链接 |
+| Antigravity（App 和 `agy` 命令行） | `~/.gemini/config/skills.json` 里的一条登记 |
 
 > [!IMPORTANT]
-> Antigravity 会跳过软链接形式的 skill 文件夹，所以真实文件夹必须放在 `~/.agents/skills/` 里；Claude Code 那边可以用软链接指过去。
-
-直接克隆到这个位置，再给 Claude Code 建一个软链接：
+> Antigravity 会跳过软链接形式的 skill 文件夹，所以要用下面的 `skills.json` 登记。
 
 ```sh
+git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/GitHub-Projects/ai-paper-deep-read
 mkdir -p ~/.agents/skills ~/.claude/skills
-git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/.agents/skills/ai-paper-deep-read   # Codex、Antigravity
-ln -s ~/.agents/skills/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read                          # Claude Code
+ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.agents/skills/ai-paper-deep-read   # Codex
+ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read   # Claude Code
 ```
 
-这样所有客户端读的都是同一个文件夹：在那里改完立刻全部生效，`git -C ~/.agents/skills/ai-paper-deep-read pull` 就能更新。文件夹里的 README 和 `docs/` 不影响 skill 的加载。
+Antigravity：新建 `~/.gemini/config/skills.json`，内容如下；如果文件已经存在，把这一条加进它的 `entries` 列表：
+
+```json
+{
+  "entries": [
+    { "path": "~/GitHub-Projects", "include_only": ["ai-paper-deep-read"] }
+  ]
+}
+```
+
+这样在仓库里改完，所有客户端立刻生效，`git pull` 一次就全部更新。已经打开的 Antigravity 会话需要输入 `/skills reload`。如果克隆到别的位置，把路径改成对应的。
 
 想按自己的情况调整，修改 `SKILL.md` 第 1 节的读者画像即可。
 

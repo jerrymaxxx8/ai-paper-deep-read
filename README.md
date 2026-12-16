@@ -89,26 +89,35 @@ An explanation, a discussion and a note are different things. The skill writes a
 
 ## Install
 
-The skill is a folder with a `SKILL.md`. These are the global folders each client reads:
+The skill is a folder with a `SKILL.md`; the README and `docs/` beside it do not interfere with loading it. Clone the repository once; each client then reads that same folder:
 
-| Client | Global skills folder | Follows symbolic links |
-| :-- | :-- | :-- |
-| Claude Code | `~/.claude/skills/` | Yes |
-| Codex | `~/.agents/skills/` | Yes |
-| Antigravity (app and `agy` CLI) | `~/.agents/skills/` | **No** (tested with `agy`) |
+| Client | How it finds the skill |
+| :-- | :-- |
+| Claude Code | A symbolic link in `~/.claude/skills/` |
+| Codex | A symbolic link in `~/.agents/skills/` |
+| Antigravity (app and `agy` CLI) | An entry in `~/.gemini/config/skills.json` |
 
 > [!IMPORTANT]
-> Antigravity skips skill folders that are symbolic links, so the real folder has to live in `~/.agents/skills/`. Claude Code can link to it.
-
-Clone it straight into that folder, then link it for Claude Code:
+> Antigravity skips skill folders that are symbolic links, so it needs the `skills.json` entry below instead.
 
 ```sh
+git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/GitHub-Projects/ai-paper-deep-read
 mkdir -p ~/.agents/skills ~/.claude/skills
-git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/.agents/skills/ai-paper-deep-read   # Codex, Antigravity
-ln -s ~/.agents/skills/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read                          # Claude Code
+ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.agents/skills/ai-paper-deep-read   # Codex
+ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read   # Claude Code
 ```
 
-Every client now reads the same folder: an edit there takes effect everywhere at once, and `git -C ~/.agents/skills/ai-paper-deep-read pull` updates it. The README and `docs/` inside the folder do not interfere with loading the skill.
+For Antigravity, create `~/.gemini/config/skills.json` with this content, or add the entry to its `entries` list if the file already exists:
+
+```json
+{
+  "entries": [
+    { "path": "~/GitHub-Projects", "include_only": ["ai-paper-deep-read"] }
+  ]
+}
+```
+
+An edit in the clone now takes effect in every client at once, and `git pull` updates all of them. An Antigravity session that is already open needs `/skills reload`. If you clone somewhere else, change the paths to match.
 
 To fit it to yourself, edit the reader profile in section 1 of `SKILL.md`.
 
