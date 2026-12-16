@@ -20,7 +20,7 @@
 
 `ai-paper-deep-read` is a skill for coding agents such as Claude Code, Codex and Antigravity. Give it a paper, a link or a PDF, and it reads the original and explains it in a fixed seven-part structure, at one of four depths. It is written for a PhD student in AI who already knows the classics and reads new work to build research judgment and find their own ideas.
 
-The skill itself ([`SKILL.md`](SKILL.md)) and its explanations are in Simplified Chinese, keeping English technical terms.
+The skill itself ([`SKILL.md`](ai-paper-deep-read/SKILL.md)) and its explanations are in Simplified Chinese, keeping English technical terms.
 
 ## At a glance
 
@@ -80,7 +80,7 @@ It ends with a core idea in at most 20 Chinese characters and a short review seq
 
 ## Obsidian review notes
 
-An explanation, a discussion and a note are different things. The skill writes a note only when you ask for one, following [`references/obsidian-notes.md`](references/obsidian-notes.md):
+An explanation, a discussion and a note are different things. The skill writes a note only when you ask for one, following [`references/obsidian-notes.md`](ai-paper-deep-read/references/obsidian-notes.md):
 
 - It saves to the path you give, or to a folder agreed earlier in the session; otherwise it asks first. It reads an existing note before updating it and never overwrites without your consent.
 - A note is much shorter than the explanation, keeps the seven parts with "1 · Abstract" reduced to its key points, and folds in what your follow-up questions clarified rather than pasting the Q&A.
@@ -89,7 +89,7 @@ An explanation, a discussion and a note are different things. The skill writes a
 
 ## Install
 
-The skill is a folder with a `SKILL.md`; the README and `docs/` beside it do not interfere with loading it. Clone the repository once; each client then reads that same folder:
+The skill is the `ai-paper-deep-read/` folder inside the repository, which holds only `SKILL.md` and `references/`. Clone the repository once; each client then reads that same folder:
 
 | Client | How it finds the skill |
 | :-- | :-- |
@@ -103,8 +103,8 @@ The skill is a folder with a `SKILL.md`; the README and `docs/` beside it do not
 ```sh
 git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/GitHub-Projects/ai-paper-deep-read
 mkdir -p ~/.agents/skills ~/.claude/skills
-ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.agents/skills/ai-paper-deep-read   # Codex
-ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read   # Claude Code
+ln -s ~/GitHub-Projects/ai-paper-deep-read/ai-paper-deep-read ~/.agents/skills/ai-paper-deep-read   # Codex
+ln -s ~/GitHub-Projects/ai-paper-deep-read/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read   # Claude Code
 ```
 
 For Antigravity, create `~/.gemini/config/skills.json` with this content, or add the entry to its `entries` list if the file already exists:
@@ -112,14 +112,14 @@ For Antigravity, create `~/.gemini/config/skills.json` with this content, or add
 ```json
 {
   "entries": [
-    { "path": "~/GitHub-Projects", "include_only": ["ai-paper-deep-read"] }
+    { "path": "~/GitHub-Projects/ai-paper-deep-read", "include_only": ["ai-paper-deep-read"] }
   ]
 }
 ```
 
 An edit in the clone now takes effect in every client at once, and `git pull` updates all of them. An Antigravity session that is already open needs `/skills reload`. If you clone somewhere else, change the paths to match.
 
-To fit it to yourself, edit the reader profile in section 1 of `SKILL.md`.
+To fit it to yourself, edit the reader profile in section 1 of `ai-paper-deep-read/SKILL.md`.
 
 ## Usage
 
@@ -135,9 +135,10 @@ D 档快速了解一下 Mamba
 ## Layout
 
 ```
-SKILL.md                      the skill: levels, seven parts, evidence rules, self-check
-references/obsidian-notes.md  note-writing rules, loaded only when a note is requested
-docs/assets/                  diagrams for this README
+ai-paper-deep-read/                    the skill itself, and all an agent loads
+├── SKILL.md                           levels, seven parts, evidence rules, self-check
+└── references/obsidian-notes.md       note-writing rules, loaded only when a note is requested
+docs/assets/                           diagrams for this README
 ```
 
 ## License

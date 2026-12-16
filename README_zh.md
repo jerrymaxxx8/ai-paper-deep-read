@@ -20,7 +20,7 @@
 
 `ai-paper-deep-read` 是给 Claude Code、Codex、Antigravity 等编程助手用的 skill。给它一篇论文的标题、链接或 PDF，它会核读原文，按固定的七部分结构、以四种深度之一讲解。它面向的读者是 AI 方向的博士生：已经学过一轮经典论文，现在兼读经典与前沿，目标是建立研究判断、提炼自己的 idea。
 
-skill 本身（[`SKILL.md`](SKILL.md)）和讲解内容都使用简体中文，保留必要的英文术语。
+skill 本身（[`SKILL.md`](ai-paper-deep-read/SKILL.md)）和讲解内容都使用简体中文，保留必要的英文术语。
 
 ## 一览
 
@@ -80,7 +80,7 @@ skill 本身（[`SKILL.md`](SKILL.md)）和讲解内容都使用简体中文，�
 
 ## Obsidian 复习笔记
 
-讲解、讨论和笔记是三种不同的产物。只有你明确要求时，skill 才会按 [`references/obsidian-notes.md`](references/obsidian-notes.md) 写笔记：
+讲解、讨论和笔记是三种不同的产物。只有你明确要求时，skill 才会按 [`references/obsidian-notes.md`](ai-paper-deep-read/references/obsidian-notes.md) 写笔记：
 
 - 保存到你给的路径，或本次会话中已约定的目录；否则先问清楚再写。更新前先读取原文件，没有你的同意不会覆盖。
 - 笔记比讲解精简得多，沿用七部分结构，其中“一、摘要翻译”改为“一、摘要要义”；把追问中澄清的内容融入对应章节，而不是照搬问答。
@@ -89,7 +89,7 @@ skill 本身（[`SKILL.md`](SKILL.md)）和讲解内容都使用简体中文，�
 
 ## 安装
 
-skill 就是一个包含 `SKILL.md` 的文件夹，旁边的 README 和 `docs/` 不影响加载。仓库只需克隆一次，各客户端读的都是这同一个文件夹：
+skill 就是仓库里的 `ai-paper-deep-read/` 文件夹，里面只有 `SKILL.md` 和 `references/`。仓库只需克隆一次，各客户端读的都是这同一个文件夹：
 
 | 客户端 | 怎么找到 skill |
 | :-- | :-- |
@@ -103,8 +103,8 @@ skill 就是一个包含 `SKILL.md` 的文件夹，旁边的 README 和 `docs/` 
 ```sh
 git clone https://github.com/jerrymaxxx8/ai-paper-deep-read.git ~/GitHub-Projects/ai-paper-deep-read
 mkdir -p ~/.agents/skills ~/.claude/skills
-ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.agents/skills/ai-paper-deep-read   # Codex
-ln -s ~/GitHub-Projects/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read   # Claude Code
+ln -s ~/GitHub-Projects/ai-paper-deep-read/ai-paper-deep-read ~/.agents/skills/ai-paper-deep-read   # Codex
+ln -s ~/GitHub-Projects/ai-paper-deep-read/ai-paper-deep-read ~/.claude/skills/ai-paper-deep-read   # Claude Code
 ```
 
 Antigravity：新建 `~/.gemini/config/skills.json`，内容如下；如果文件已经存在，把这一条加进它的 `entries` 列表：
@@ -112,14 +112,14 @@ Antigravity：新建 `~/.gemini/config/skills.json`，内容如下；如果文�
 ```json
 {
   "entries": [
-    { "path": "~/GitHub-Projects", "include_only": ["ai-paper-deep-read"] }
+    { "path": "~/GitHub-Projects/ai-paper-deep-read", "include_only": ["ai-paper-deep-read"] }
   ]
 }
 ```
 
 这样在仓库里改完，所有客户端立刻生效，`git pull` 一次就全部更新。已经打开的 Antigravity 会话需要输入 `/skills reload`。如果克隆到别的位置，把路径改成对应的。
 
-想按自己的情况调整，修改 `SKILL.md` 第 1 节的读者画像即可。
+想按自己的情况调整，修改 `ai-paper-deep-read/SKILL.md` 第 1 节的读者画像即可。
 
 ## 使用
 
@@ -135,9 +135,10 @@ D 档快速了解一下 Mamba
 ## 目录结构
 
 ```
-SKILL.md                      skill 正文：档位、七部分框架、证据标准、交付前自检
-references/obsidian-notes.md  笔记规范，只在要求写笔记时加载
-docs/assets/                  README 用的示意图
+ai-paper-deep-read/                    skill 本体，也是 AI 唯一会加载的部分
+├── SKILL.md                           档位、七部分框架、证据标准、交付前自检
+└── references/obsidian-notes.md       笔记规范，只在要求写笔记时加载
+docs/assets/                           README 用的示意图
 ```
 
 ## 许可证
